@@ -11,5 +11,9 @@ const entry =
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
+// Guard: the entry must stay inside the 1–200 byte gate.
+if (Buffer.byteLength(entry, "utf8") < 1 || Buffer.byteLength(entry, "utf8") > 200) {
+  throw new Error("entry outside 1–200 byte gate");
+}
 // One line, byte-exact: the file holds only the entry, no trailing newline.
 writeFileSync(join(outDir, "entry.txt"), entry, "utf8");
